@@ -1,0 +1,25 @@
+﻿# dependencies & builds
+node_modules/
+dist/
+dist-single/
+
+# film production work (renders, Kling plates, Blender files) - kept local
+film-v2/
+film-v3/
+film-v4/
+kling/
+render/
+Claude outputs/
+*.blend
+*.blend1
+*.zip
+
+# unused legacy frames
+public/media/story/
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
