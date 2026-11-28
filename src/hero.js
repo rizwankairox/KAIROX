@@ -149,6 +149,19 @@ export function initHero({ lenis, mobile }) {
       <span class="tab-n">${p.n}</span><span class="tab-ic">${icon(p.icon)}</span><span class="tab-lb">${p.short}</span>
     </button>`).join('');
   $$('.tab').forEach((t) => t.addEventListener('click', () => goTo(+t.dataset.i)));
+  // phones: one pill bar, the active world widens to show its name and a red pill slides under it
+  const phone = matchMedia('(max-width: 760px)');
+  const ind = document.createElement('span'); ind.className = 'tab-ind'; $('.tabs-row').prepend(ind);
+  const placeInd = () => { const t = $('.tab.on'); if (t && phone.matches) gsap.set(ind, { x: t.offsetLeft, width: t.offsetWidth }); };
+  const growTabs = (i, instant) => {
+    if (!phone.matches) { gsap.set('.tab', { clearProps: 'flexGrow' }); return; }
+    $$('.tab').forEach((t, k) => gsap.to(t, { flexGrow: k === i ? 2.7 : 1, duration: instant ? 0 : 0.8, ease: 'expo.inOut', overwrite: 'auto', onUpdate: placeInd }));
+  };
+  addEventListener('resize', () => { growTabs(shownPhase, true); placeInd(); });
+  document.fonts?.ready.then(placeInd);
+
+  /* ---------- skip: leave the film and go straight to the content ---------- */
+  $$('.skip-film').forEach((b) => b.addEventListener('click', () => { if (active) release(afterHero()); else lenis.scrollTo(afterHero(), { duration: 1.4, force: true }); }));
 
   /* ---------- card (Emons: old text slides out, new text slides in) ---------- */
   const cardHTML = (p, i) => i === 0
@@ -164,6 +177,7 @@ export function initHero({ lenis, mobile }) {
     shownPhase = i;
     $$('.tab').forEach((t, k) => t.classList.toggle('on', k === i));
     tabs.style.setProperty('--p', N > 1 ? i / (N - 1) : 0);
+    growTabs(i, instant);
     cardTl?.kill();
     const swap = () => {
       card.innerHTML = cardHTML(WORLDS[i], i);
@@ -193,6 +207,7 @@ export function initHero({ lenis, mobile }) {
       .from('.tabs', { y: 100, opacity: 0, duration: 1, ease: 'expo.out' }, 0.8)
       .from('.tab', { y: 24, opacity: 0, stagger: 0.05, duration: 0.6, ease: 'power3.out' }, 0.95)
       .from('.hint', { opacity: 0, duration: 0.8 }, 1.4)
+      .from('.skip', { opacity: 0, x: 30, duration: 0.9, ease: 'expo.out' }, 1.1)
   }
   return { videoReady, enter, goTo, activate, release, get active() { return active; } };
 }

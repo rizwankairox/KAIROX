@@ -1,0 +1,28 @@
+# Dependencies & local build artifacts
+node_modules/
+dist/
+dist-single/
+
+# Local film production assets (not needed for web build)
+blender/
+film-v2/
+film-v3/
+film-v4/
+kling/
+render/
+Claude outputs/
+*.blend
+*.blend1
+*.zip
+
+# Unused legacy frames
+public/media/story/
+
+# Misc & env
+.git/
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
